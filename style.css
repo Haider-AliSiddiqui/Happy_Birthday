@@ -1,0 +1,136 @@
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #ffe4ef 0%, #fde7fb 35%, #f3e8ff 70%, #fff0f6 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.font-serif-display {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Sparkly glowing body backdrop */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 182, 214, 0.45), transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(216, 180, 254, 0.4), transparent 45%),
+    radial-gradient(circle at 50% 90%, rgba(255, 205, 225, 0.5), transparent 50%);
+  pointer-events: none;
+}
+
+/* Floating background hearts/sparkles */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-16px) rotate(6deg); }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+@keyframes shimmerText {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.animate-float {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatSlow 6.5s ease-in-out 1.5s infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2.6s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.65s ease-out forwards;
+}
+
+.animate-twinkle {
+  animation: sparkleTwinkle 2.2s ease-in-out infinite;
+}
+
+/* Shimmering gradient headline (girl theme) */
+.shimmer-text {
+  background: linear-gradient(90deg, #e11d8f, #d946ef, #fb7185, #e11d8f);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerText 5s linear infinite;
+}
+
+/* Glassmorphism card style — pink princess glow */
+.glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(249, 168, 212, 0.8);
+  box-shadow:
+    0 20px 45px -15px rgba(217, 70, 190, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border-radius: 1.5rem;
+}
+
+/* Soft glow ring around main headline icon */
+.glow-ring {
+  box-shadow: 0 0 0 6px rgba(251, 207, 232, 0.55), 0 0 30px rgba(236, 72, 153, 0.28);
+}
+
+/* Cute pill badge */
+.badge-girly {
+  background: linear-gradient(90deg, rgba(251, 207, 232, 0.9), rgba(243, 232, 255, 0.9));
+  color: #be185d;
+  border: 1px solid rgba(244, 114, 182, 0.4);
+}
+
+/* Primary gradient button with glow */
+.btn-girly {
+  background: linear-gradient(90deg, #ec4899, #d946ef, #f472b6);
+  box-shadow: 0 10px 25px -8px rgba(217, 70, 239, 0.55);
+  transition: all 0.25s ease;
+}
+.btn-girly:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -8px rgba(217, 70, 239, 0.7);
+}
+
+/* Highlight boxes inside steps */
+.highlight-box {
+  background: linear-gradient(135deg, rgba(253, 242, 248, 0.95), rgba(250, 244, 255, 0.95));
+  border: 1px solid rgba(249, 168, 212, 0.55);
+}
+
+/* Confetti canvas overlay */
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}

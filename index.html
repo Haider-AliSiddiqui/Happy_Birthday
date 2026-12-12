@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <link href="./images/HB.jpeg" rel="icon">
+  <title>Happy Birthday — 13 December ✨</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+</head>
+
+<body class="text-slate-800 antialiased selection:bg-rose-200 selection:text-rose-900">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Floating Decorative Elements -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute top-10 left-6 text-pink-400/70 text-3xl animate-float animate-twinkle">✨</div>
+    <div class="absolute top-28 right-8 text-fuchsia-300/70 text-2xl animate-float-delayed">🌸</div>
+    <div class="absolute top-1/2 left-3 text-purple-300/50 text-2xl animate-float animate-twinkle">💖</div>
+    <div class="absolute top-2/3 right-4 text-pink-300/60 text-2xl animate-float-delayed animate-twinkle">🦋</div>
+    <div class="absolute bottom-24 left-8 text-purple-300/60 text-2xl animate-float-delayed">🎈</div>
+    <div class="absolute bottom-14 right-10 text-rose-300/70 text-3xl animate-float">🤍</div>
+    <div class="absolute bottom-1/3 left-1/4 text-pink-200/60 text-xl animate-float animate-twinkle">🎀</div>
+  </div>
+
+  <!-- Top Subtle Customize Toggle (for sender before sharing) -->
+  <div class="relative z-20 flex justify-end px-4 pt-3 max-w-lg mx-auto">
+    <button
+      id="openCustomizeBtn"
+      type="button"
+      class="text-xs font-medium text-rose-500/80 hover:text-rose-700 bg-white/70 hover:bg-white px-3 py-1.5 rounded-full border border-rose-200/80 shadow-sm transition flex items-center gap-1.5"
+      title="Naam ya sender name edit karein"
+    >
+      <span>✏️</span>
+      <span>Naam Edit Karein</span>
+    </button>
+  </div>
+
+  <!-- Customize Modal (Hidden by default) -->
+  <div id="customizeModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
+    <div class="glass-card max-w-sm w-full p-6 animate-fade-in-up">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-semibold text-pink-600 font-serif-display">Card Personalize Karein 🎀</h3>
+        <button id="closeCustomizeBtn" type="button" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-slate-500 mb-4">
+        Apna naam likh kar save kar dein 🎀
+      </p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Your Name</label>
+          <input
+            id="herNameInput"
+            type="text"
+            placeholder="e.g., Ayesha / Princess"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-rose-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-300"
+          />
+        </div>
+      </div>
+      <div class="mt-5 flex gap-2">
+        <button
+          id="saveCustomBtn"
+          type="button"
+          class="btn-girly w-full py-2.5 rounded-full text-white text-sm font-semibold"
+        >
+          Save & Update ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="relative z-10 max-w-lg mx-auto px-4 pb-12 pt-3 flex flex-col items-center justify-center min-h-[calc(100vh-3rem)]">
+
+    <!-- SCREEN 1: Envelope / Welcome Intro -->
+    <section id="welcomeScreen" class="w-full glass-card rounded-3xl p-7 sm:p-9 text-center animate-fade-in-up">
+      <div class="badge-girly inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide mb-5">
+        <span>📅</span>
+        <span>13 DECEMBER • SPECIAL DAY</span>
+      </div>
+
+      <!-- Envelope Illustration -->
+      <div class="glow-ring mx-auto w-24 h-24 rounded-full bg-gradient-to-tr from-pink-100 via-fuchsia-50 to-purple-100 border border-pink-200 flex items-center justify-center mb-5 animate-pulse-soft">
+        <span class="text-5xl">💌</span>
+      </div>
+
+      <h1 class="font-serif-display shimmer-text text-3xl sm:text-4xl font-bold leading-snug mb-3">
+        Happy Birthday<span id="welcomeNameDisplay"></span>! 🎂✨
+      </h1>
+
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+        Aaj ka din bohat khaas hai... aur is khaas din par ek choti si <span class="font-semibold text-rose-600">guzarish</span> aur ek dil se nikli hui <span class="font-semibold text-rose-600">sorry</span> tumhara intezar kar rahi hai.
+      </p>
+
+      <button
+        id="openCardBtn"
+        type="button"
+        class="btn-girly w-full sm:w-auto px-8 py-3.5 rounded-full text-white font-semibold text-sm sm:text-base cursor-pointer"
+      >
+        Chota Sa Paigham Kholo ✨
+      </button>
+
+      <p class="mt-4 text-[11px] text-slate-400">
+        Promise, gussa karne wali koi baat nahi hai — bas ek dafa parh lo 🤍
+      </p>
+    </section>
+
+    <!-- SCREEN 2: Interactive Multi-Card Experience -->
+    <section id="mainStoryScreen" class="w-full hidden space-y-5">
+
+      <!-- Progress Dots -->
+      <div class="flex items-center justify-center gap-2 pt-1">
+        <span id="dot-0" class="h-2 w-7 rounded-full bg-rose-500 transition-all duration-300"></span>
+        <span id="dot-1" class="h-2 w-2 rounded-full bg-rose-200 transition-all duration-300"></span>
+        <span id="dot-2" class="h-2 w-2 rounded-full bg-rose-200 transition-all duration-300"></span>
+      </div>
+
+      <!-- STEP 1: The Lighthearted Apology -->
+      <div id="step-0" class="glass-card rounded-3xl p-6 sm:p-8 animate-fade-in-up">
+        <div class="flex items-center justify-between mb-4">
+          <span class="badge-girly px-3 py-1 rounded-full text-xs font-semibold">
+            1 / 3 • Ek Choti Si Sorry 🙈
+          </span>
+          <span class="text-2xl">🥺</span>
+        </div>
+
+        <h2 class="font-serif-display text-xl sm:text-2xl font-bold text-pink-600 mb-3 leading-snug">
+          Haan maana... maine apni hi baat tor di 😅
+        </h2>
+
+        <div class="space-y-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+          <p>
+            Mujhe yaad hai maine pehle gift dete waqt kaha tha ke <span class="italic text-slate-700 font-medium">"bas yeh le lo, ab aage koi gift nahi doon ga"</span>... aur shayad tumhe thora gussa bhi aaye jab pata chale ke aaj ek choti si birthday celebration ka plan ban gaya hai.
+          </p>
+          <p class="highlight-box p-3.5 rounded-2xl text-slate-700 text-sm">
+            Lekin sach kahun? Yeh koi formal gift nahi hai — bas dil chaha ke <strong>13 December</strong> itna khaas din aise hi simple na guzar jaye. Agar is se tumhe zara bhi bura laga ho, to <span class="font-semibold text-rose-600">dil se sorry!</span> 🙏
+          </p>
+        </div>
+
+        <div class="mt-6 flex justify-end">
+          <button
+            type="button"
+            onclick="goToStep(1)"
+            class="btn-girly px-7 py-3 rounded-full text-white text-sm font-semibold flex items-center gap-2"
+          >
+            <span>Aage Parho</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Care, Appreciation & Her Smile -->
+      <div id="step-1" class="glass-card rounded-3xl p-6 sm:p-8 hidden animate-fade-in-up">
+        <div class="flex items-center justify-between mb-4">
+          <span class="badge-girly px-3 py-1 rounded-full text-xs font-semibold">
+            2 / 3 • Tumhari Khushi 🌸
+          </span>
+          <span class="text-2xl">🤍</span>
+        </div>
+
+        <h2 class="font-serif-display text-xl sm:text-2xl font-bold text-pink-600 mb-3 leading-snug">
+          Tumhari fikar aur ek muskurahat...
+        </h2>
+
+        <div class="space-y-3.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+          <p>
+            Kuch log aise hote hain jinhe bina kisi wajah ke bas hamesha khush aur muskurata hua dekhne ka dil karta hai — aur tum bilkul waisi hi ho.
+          </p>
+
+          <!-- 3 Heartfelt Highlights -->
+          <div class="grid grid-cols-1 gap-2.5 pt-1">
+            <div class="highlight-box flex items-start gap-3 p-3 rounded-2xl">
+              <span class="text-lg mt-0.5 animate-twinkle">🌷</span>
+              <p class="text-xs sm:text-sm text-slate-700">
+                <strong class="text-slate-800">Tumhari Fikar:</strong> Tumhari khushi aur comfort sabse pehle hai — kabhi bhi tumhe kisi cheez ka pressure ya awkward feel karwane ka irada nahi hota.
+              </p>
+            </div>
+            <div class="highlight-box flex items-start gap-3 p-3 rounded-2xl">
+              <span class="text-lg mt-0.5 animate-twinkle">✨</span>
+              <p class="text-xs sm:text-sm text-slate-700">
+                <strong class="text-slate-800">Tumhari Smile:</strong> Jab tum muskurati ho to poora mahaul hi bright ho jata hai — aaj ke din to bilkul bhi udasi ya gussa suit nahi karta.
+              </p>
+            </div>
+            <div class="highlight-box flex items-start gap-3 p-3 rounded-2xl">
+              <span class="text-lg mt-0.5 animate-twinkle">🤲</span>
+              <p class="text-xs sm:text-sm text-slate-700">
+                <strong class="text-slate-800">Dil Se Dua:</strong> Allah tumhe hamesha salamat rakhe, har pareshani se door rakhe aur zindagi ki har khushi de.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex items-center justify-between">
+          <button
+            type="button"
+            onclick="goToStep(0)"
+            class="px-4 py-2.5 rounded-xl text-slate-500 hover:text-slate-700 hover:bg-slate-100/70 text-sm font-medium transition"
+          >
+            ← Peeche
+          </button>
+          <button
+            type="button"
+            onclick="goToStep(2)"
+            class="btn-girly px-7 py-3 rounded-full text-white text-sm font-semibold flex items-center gap-2"
+          >
+            <span>Aakhri Baat</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Interactive Forgiveness & Celebration -->
+      <div id="step-2" class="glass-card rounded-3xl p-6 sm:p-8 hidden animate-fade-in-up text-center">
+        <div class="flex items-center justify-between mb-4">
+          <span class="badge-girly px-3 py-1 rounded-full text-xs font-semibold">
+            3 / 3 • Ab Faisla Tumhara 🎂
+          </span>
+          <span class="text-2xl">🎈</span>
+        </div>
+
+        <h2 class="font-serif-display shimmer-text text-2xl sm:text-3xl font-bold mb-2">
+          To batao<span id="finalNameDisplay"></span>... gussa khatam? 😊
+        </h2>
+        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+          Aaj tumhari birthday hai — gussa side par rakh kar bas ek pyari si smile de do, kyunki tumhari khushi hi sabse bara gift hai!
+        </p>
+
+        <!-- Playful Status Reaction Box -->
+        <div id="reactionBanner" class="mb-5 p-3 rounded-2xl bg-amber-50 border border-amber-200/80 text-xs sm:text-sm text-amber-800 font-medium transition-all">
+          Hint: Aaj 13 December hai, is liye "Gussa" wala option thora nakhray dikha sakta hai 😄
+        </div>
+
+        <!-- Interactive Action Buttons -->
+        <div id="choiceButtonsArea" class="relative flex flex-col sm:flex-row items-center justify-center gap-3 min-h-[110px] sm:min-h-[70px]">
+          <button
+            id="forgiveBtn"
+            type="button"
+            class="btn-girly w-full sm:w-auto px-7 py-3.5 rounded-full text-white font-semibold text-sm hover:scale-105 active:scale-95 transition-all cursor-pointer z-10"
+          >
+            Maaf Kiya & Smile 😊✨
+          </button>
+
+          <button
+            id="angryBtn"
+            type="button"
+            class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-white border border-slate-200 text-slate-600 font-medium text-sm shadow-sm hover:bg-slate-50 transition-all duration-200 cursor-pointer"
+          >
+            Abhi bhi thora gussa hai 😤
+          </button>
+        </div>
+
+        <!-- Celebration State (Shown after clicking Forgive) -->
+        <div id="celebrationBox" class="hidden mt-4 p-5 rounded-2xl bg-gradient-to-br from-rose-50 via-pink-50 to-amber-50 border border-rose-200 text-center animate-fade-in-up">
+          <div class="text-4xl mb-2 animate-twinkle">🎉🎂🥳</div>
+          <h3 class="font-serif-display shimmer-text text-2xl font-bold mb-2">
+            Shukriya! Ab Hui Na Baat 💖
+          </h3>
+          <p class="text-sm text-slate-700 leading-relaxed mb-3">
+            Once again, <strong>Happy Birthday (13 December)</strong>! Hamesha aise hi hasti muskurati raho — tumhari har khushi ke liye dua aur fikar hamesha rahegi.
+          </p>
+          <p id="senderSignOff" class="text-base font-semibold text-pink-500 italic" style="font-family: 'Dancing Script', cursive;">
+            — Mutayyab 🤍
+          </p>
+
+          <button
+            type="button"
+            onclick="launchConfettiBurst()"
+            class="mt-4 px-4 py-2 rounded-full bg-white border border-pink-200 text-pink-600 text-xs font-semibold hover:bg-pink-50 transition shadow-sm"
+          >
+            Phir Se Celebration 🎉
+          </button>
+        </div>
+
+        <div class="mt-5 flex justify-start">
+          <button
+            type="button"
+            onclick="goToStep(1)"
+            class="px-3 py-2 rounded-xl text-slate-400 hover:text-slate-600 text-xs font-medium transition"
+          >
+            ← Peeche Jayein
+          </button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+
+  <script src="./app.js"></script>
+</body>
+</html>
